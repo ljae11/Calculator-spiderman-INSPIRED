@@ -1,0 +1,95 @@
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background-image: url('photos/1336947.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    font-family: Arial, sans-serif;
+}
+
+.calculator {
+    width: 260px;
+    background: transparent;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.734);
+}
+
+#display {
+    width: 100%;
+    height: 70px;
+    border-radius: 12px;
+    background: linear-gradient(145deg, #ffffff, #e0e0e0);
+    color: black;
+    padding: 5px 10px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 4px 4px 10px rgba(0,0,0,0.4), -4px -4px 10px rgba(255,255,255,0.1);
+    margin-bottom: 10px;
+}
+
+#expression {
+    font-size: 20px;
+    color: #555;
+    text-align: right;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+#result {
+    font-size: 36px;
+    text-align: right;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 5px;
+}
+
+button {
+    width: 100%;
+    height: 55px;
+    font-size: 18px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    background: linear-gradient(145deg, #6c6c6c, #4a4a4a);
+    color: white;
+    box-shadow: 4px 4px 10px rgba(0,0,0,0.4), -4px -4px 10px rgba(255,255,255,0.1);
+    transition: all 0.2s ease;
+}
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 6px 6px 12px rgba(0,0,0,0.5), -6px -6px 12px rgba(255,255,255,0.1);
+}
+
+.operator { background: linear-gradient(145deg, #4753ff, #0099ff); }
+.clear { background: linear-gradient(145deg, #f60303, #d9534f); }
+.equal { 
+    background: linear-gradient(145deg, #4753ff, #0099ff); 
+    grid-column: 1 / 5; 
+    height: 70px; 
+}
+.parenthesis { background: linear-gradient(145deg, #9c27b0, #ba68c8); }
+
+.error {
+    color: red;
+    animation: shake 0.3s;
+}
+
+@keyframes shake {
+    0% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    50% { transform: translateX(5px); }
+    75% { transform: translateX(-5px); }
+    100% { transform: translateX(0); }
+}
